@@ -117,6 +117,7 @@ import com.movtery.zalithlauncher.game.plugin.PluginLoader
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
 import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.game.support.phonelink.PhoneLinkWebBridge
 import com.movtery.zalithlauncher.note_weaver.ui.NoteWeaverPanel
 import com.movtery.zalithlauncher.setting.ControlSettings
 import com.movtery.zalithlauncher.setting.GameUiSettings
@@ -492,6 +493,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         noteWeaverViewModel.attach(this)
+        PhoneLinkWebBridge.attach(this)
 
         //初始化物理鼠标连接检查器
         PhysicalMouseChecker.initChecker(this)
@@ -906,6 +908,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     override fun onDestroy() {
+        PhoneLinkWebBridge.detach(this)
         cancelPendingSurfaceLaunch()
         availableSurfaceTexture = null
         surfaceGeneration++
